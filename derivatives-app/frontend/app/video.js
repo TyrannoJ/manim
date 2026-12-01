@@ -9,6 +9,7 @@ export default function HandleVideo({connected}) {
     const [text, setText] = useState("");
     const [result,setResult] =useState("Put in a function (rendering could take up to two minutes)");
     const [received,setReceived]=useState(false);
+    const [rendering,setRendering]=useState(false);
     
  
   
@@ -17,6 +18,7 @@ export default function HandleVideo({connected}) {
     {
     e.preventDefault(); //to prohibit hard reload
     var correct_input=true;
+    
       for(let i =0;i<text.length;i++){
         
           
@@ -33,6 +35,7 @@ export default function HandleVideo({connected}) {
     if (correct_input){
     if (connected=="connected"){
         setResult("your request is being handled...")
+        setRendering(true)
       }
       else {
         setResult("no connection to the backend, sorry :(")
@@ -51,8 +54,10 @@ export default function HandleVideo({connected}) {
     
     const data = await res.json();
     setResult("finished video");
-    setReceived(true);}
+    setReceived(true);
+    setRendering(false)}
     else{
+      setRendering(false);
       setResult("wrong input");
     }
   }
@@ -93,7 +98,9 @@ export default function HandleVideo({connected}) {
                   Send
             </button>
             </form>
-            
+            {rendering&&
+            <p className="text-xl text-cyan-800 mb-2 mt-2">{`${API_URL}/video/${text}/render_info`}</p>
+            }
             <p className="text-xl text-cyan-800 mb-2 mt-2">{result}</p>
             
             
