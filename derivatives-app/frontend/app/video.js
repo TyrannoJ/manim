@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 
 export default function HandleVideo({connected}) {
     const API_URL = "https://wherever-stronger-responding-ourselves.trycloudflare.com" //process.env.NEXT_PUBLIC_API_URL;
-
+    
     
     const [text, setText] = useState("");
     const [result,setResult] =useState("Put in a function (rendering could take up to two minutes)");
     const [received,setReceived]=useState(false);
     const [rendering,setRendering]=useState(false);
+    const[render_info,setRender_info]=useState("");
     
  
   
@@ -69,7 +70,27 @@ export default function HandleVideo({connected}) {
     
   }
 
+  useEffect(() => { 
+  const interval = setInterval(async () => { //call method every second, by perplexity
+    
+  if(rendering){
+    const res = await fetch(`${API_URL}/video/${text}/render_info`, { 
+      method: "GET",
+      
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP error ${res.status}`);
+    }
+    const data = await res.json();
+    if (data){
+      setRender_info(data.info);
+    }
+  }
   
+  }, 1000);
+
+  return () => clearInterval(interval);
+}, []);
 
  
 
@@ -99,7 +120,7 @@ export default function HandleVideo({connected}) {
             </button>
             </form>
             {rendering&&
-            <p className="text-xl text-cyan-800 mb-2 mt-2">{`${API_URL}/video/${text}/render_info`}</p>
+            <p className="text-xl text-cyan-800 mb-2 mt-2">{render_info}</p>
             }
             <p className="text-xl text-cyan-800 mb-2 mt-2">{result}</p>
             
