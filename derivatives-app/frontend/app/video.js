@@ -10,7 +10,7 @@ export default function HandleVideo({connected}) {
     const [result,setResult] =useState("Put in a function (rendering could take up to two minutes)");
     const [received,setReceived]=useState(false);
     const [rendering,setRendering]=useState(false);
-    const[render_info,setRender_info]=useState("");
+    const[render_info,setRender_info]=useState("no info");
     
  
   
