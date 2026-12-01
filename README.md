@@ -116,7 +116,9 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - auto input fix tool
 - close inputs while rendering 
 - scale axes to less than one
-- fix help button position
+- handwriting?
+- klammern, sinus, usw.
+- tree diagrams
 
 ## half to do
 - copy button
@@ -126,3 +128,5 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 -Build: python -m build   
 -Upload: python -m twine upload dist/* --verbose
 
+## solutions:
+- fix help button position. fixed instead of absolute

@@ -21,7 +21,7 @@ export default function Home() {
           <button 
             onClick={get_help}
             type="submit" 
-            className="bg-gray-950 text-cyan-800 text-ml rounded-md outline-2 outline-cyan-800 hover:outline-offset-1 hover:outline-3 hover:font-bold active:text-cyan-600 active:outline-cyan-600 w-22 mb-2 absolute bottom-0 right-0 mr-2 "
+            className="bg-gray-950 text-cyan-800 text-ml rounded-md outline-2 outline-cyan-800 hover:outline-offset-1 hover:outline-3 hover:font-bold active:text-cyan-600 active:outline-cyan-600 w-22 mb-2 fixed bottom-0 right-0 mr-2 "
             >
            need help?
            </button >
