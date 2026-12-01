@@ -74,7 +74,7 @@ export default function HandleVideo({connected}) {
   const interval = setInterval(async () => { //call method every second, by perplexity
     
   if(rendering){
-    const res = await fetch(`${API_URL}/video/${text}/render_info`, { 
+    const res = await fetch(`${API_URL}/video/render_info`, { 
       method: "GET",
       
     });
