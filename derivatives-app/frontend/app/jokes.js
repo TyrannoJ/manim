@@ -11,13 +11,13 @@ export default function HandleVideo() {
     const [punchline,setPunchline] = useState("");
     async function get_joke() { //get joke form API on button press
         
-        const res = await fetch("https://official-joke-api.appspot.com/random_joke", {
+        const res = await fetch("https://v2.jokeapi.dev/joke/Programming?blacklistFlags=religious,political,racist,sexist,explicit", {
             method: "GET",
             
             });
         const data=await res.json();
-        setPunchline(data.punchline);
-        setSetup(data.setup);
+        setPunchline(data.joke);
+        //setSetup(data.setup);
 
     }
     
@@ -53,7 +53,7 @@ export default function HandleVideo() {
 
                 
 
-                <p className="text-lg md:xl text-cyan-800  mb-2">{setup}</p>
+                {/*<p className="text-lg md:xl text-cyan-800  mb-2">{setup}</p>*/}
                 <p className="text-lg md:xl text-cyan-800  mb-2">{punchline}</p>
             </div>
             
