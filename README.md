@@ -119,6 +119,8 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - handwriting?
 - klammern, sinus, usw.
 - tree diagrams
+- locally runnable version
+- fix API in getJoke
 
 ## half to do
 - copy button

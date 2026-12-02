@@ -9,7 +9,7 @@ import Help from "./help";
 import Values from "./values";
 
 export default function Home() {
-    const API_URL = "https://wherever-stronger-responding-ourselves.trycloudflare.com"//process.env.NEXT_PUBLIC_API_URL;
+    const API_URL ="https://mystery-programmer-conferences-bidder.trycloudflare.com"//process.env.NEXT_PUBLIC_API_URL;
 
     
     const [connected,setConnected]=useState("finding connection...");

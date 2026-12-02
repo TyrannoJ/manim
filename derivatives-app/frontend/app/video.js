@@ -1,16 +1,18 @@
 "use client";
  //https://official-joke-api.appspot.com/random_joke
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 export default function HandleVideo({connected}) {
-    const API_URL = "https://wherever-stronger-responding-ourselves.trycloudflare.com" //process.env.NEXT_PUBLIC_API_URL;
+    const API_URL = "https://mystery-programmer-conferences-bidder.trycloudflare.com" //process.env.NEXT_PUBLIC_API_URL;
     
     
     const [text, setText] = useState("");
     const [result,setResult] =useState("Put in a function (rendering could take up to two minutes)");
     const [received,setReceived]=useState(false);
     const [rendering,setRendering]=useState(false);
-    const[render_info,setRender_info]=useState("no info");
+    const renderingRef=useRef(false); //from perplexity
+    const[render_info,setRender_info]=useState("Waiting for Rendering Information");
+
     
  
   
@@ -35,8 +37,12 @@ export default function HandleVideo({connected}) {
       }
     if (correct_input){
     if (connected=="connected"){
+        
         setResult("your request is being handled...")
         setRendering(true)
+        renderingRef.current=true;
+        
+        
       }
       else {
         setResult("no connection to the backend, sorry :(")
@@ -56,9 +62,13 @@ export default function HandleVideo({connected}) {
     const data = await res.json();
     setResult("finished video");
     setReceived(true);
-    setRendering(false)}
+    setRender_info("Waiting for Rendering Information");
+    setRendering(false)
+  
+  }
     else{
       setRendering(false);
+      setRender_info("Waiting for Rendering Information");
       setResult("wrong input");
     }
   }
@@ -73,19 +83,20 @@ export default function HandleVideo({connected}) {
   useEffect(() => { 
   const interval = setInterval(async () => { //call method every second, by perplexity
     
-  if(rendering){
-    const res = await fetch(`${API_URL}/video/render_info`, { 
-      method: "GET",
+    if(renderingRef.current==true){
       
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP error ${res.status}`);
+      const res = await fetch(`${API_URL}/video/render_info`, { 
+        method: "GET",
+        
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP error ${res.status}`);
+      }
+      const data = await res.json();
+      if (data){
+        setRender_info(data.info);
+      }
     }
-    const data = await res.json();
-    if (data){
-      setRender_info(data.info);
-    }
-  }
   
   }, 1000);
 
@@ -120,6 +131,7 @@ export default function HandleVideo({connected}) {
             </button>
             </form>
             {rendering&&
+            
             <p className="text-xl text-cyan-800 mb-2 mt-2">{render_info}</p>
             }
             <p className="text-xl text-cyan-800 mb-2 mt-2">{result}</p>
