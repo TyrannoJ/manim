@@ -64,10 +64,12 @@ export default function HandleVideo({connected}) {
     setReceived(true);
     setRender_info("Waiting for Rendering Information");
     setRendering(false)
+    renderingRef.current=false;
   
   }
     else{
       setRendering(false);
+      renderingRef.current=false;
       setRender_info("Waiting for Rendering Information");
       setResult("wrong input");
     }
@@ -140,8 +142,6 @@ export default function HandleVideo({connected}) {
 
             {//{`${API_URL}/video/${text}`}
             received &&(
-               
-                
                 <video  controls className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto">
                 
                     <source src={`${API_URL}/video/${text}`} type="video/mp4" /> 

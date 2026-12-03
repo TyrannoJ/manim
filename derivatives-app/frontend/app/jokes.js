@@ -1,5 +1,6 @@
 "use client";
  //https://official-joke-api.appspot.com/random_joke
+ //https://jokeapi.dev/#try-it
 import { useEffect, useState } from "react";
 
 export default function HandleVideo() {
@@ -10,14 +11,27 @@ export default function HandleVideo() {
     const [setup,setSetup] = useState("");
     const [punchline,setPunchline] = useState("");
     async function get_joke() { //get joke form API on button press
-        
-        const res = await fetch("https://v2.jokeapi.dev/joke/Programming?blacklistFlags=religious,political,racist,sexist,explicit", {
+        setJoke("fetching joke...");
+        setSetup("");
+        setPunchline("");
+        const res = await fetch("https://v2.jokeapi.dev/joke/Programming?blacklistFlags=nsfw,religious,political,racist,sexist,explicit", {
             method: "GET",
             
             });
+        
         const data=await res.json();
-        setPunchline(data.joke);
-        //setSetup(data.setup);
+        if("joke" in data){
+            setJoke(data.joke);
+            setSetup("");
+            setPunchline("");
+        }
+        else{
+            setSetup(data.setup);
+            setPunchline(data.delivery);
+            setJoke("");
+        }
+        
+        //setSetup(data.id);
 
     }
     
@@ -52,8 +66,8 @@ export default function HandleVideo() {
                 
 
                 
-
-                {/*<p className="text-lg md:xl text-cyan-800  mb-2">{setup}</p>*/}
+                <p className="text-lg md:xl text-cyan-800  mb-2">{joke}</p>
+                <p className="text-lg md:xl text-cyan-800  mb-2">{setup}</p>
                 <p className="text-lg md:xl text-cyan-800  mb-2">{punchline}</p>
             </div>
             
