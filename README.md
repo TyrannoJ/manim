@@ -123,6 +123,8 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - fix API in getJoke
 - progress bar
 - more stuff in case of down 
+- clear json file sometime
+- time render processes
 
 ## half to do
 - copy button

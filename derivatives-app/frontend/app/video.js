@@ -105,7 +105,7 @@ export default function HandleVideo({connected}) {
       }
       const data = await res.json();
       if (data){
-        setRender_info(data.info);
+        setRender_info(data.info+" renders done");
       }
     }
   
@@ -130,6 +130,7 @@ export default function HandleVideo({connected}) {
               <input 
                 className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/2 md:w-1/4 hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2"
                 value={text}
+                readOnly={rendering}
                 onChange={(e) => textChange(e)}
                 
                 placeholder="ex: 2x2+4x"
@@ -137,6 +138,7 @@ export default function HandleVideo({connected}) {
             <button 
                 type="submit" 
                 className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800 hover:outline-offset-1 hover:outline-3 hover:font-bold active:text-cyan-600 active:outline-cyan-600"
+                disabled={rendering}
                 >
                   Send
             </button>
