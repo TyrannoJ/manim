@@ -121,6 +121,8 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - tree diagrams
 - locally runnable version
 - fix API in getJoke
+- progress bar
+- more stuff in case of down 
 
 ## half to do
 - copy button

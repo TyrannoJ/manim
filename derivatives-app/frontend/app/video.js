@@ -7,6 +7,7 @@ export default function HandleVideo({connected}) {
     
     
     const [text, setText] = useState("");
+    const textRef=useRef("");
     const [result,setResult] =useState("Put in a function (rendering could take up to two minutes)");
     const [received,setReceived]=useState(false);
     const [rendering,setRendering]=useState(false);
@@ -37,10 +38,11 @@ export default function HandleVideo({connected}) {
       }
     if (correct_input){
     if (connected=="connected"){
-        
+        textRef.current=text
         setResult("your request is being handled...")
         setRendering(true)
         renderingRef.current=true;
+        
         
         
       }
@@ -50,11 +52,13 @@ export default function HandleVideo({connected}) {
       
     
     setReceived(false);
+    
     const res = await fetch(`${API_URL}/send-text-video`, { //send text to backend
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
+      
       body: JSON.stringify({ text }),
     });
     
@@ -87,9 +91,14 @@ export default function HandleVideo({connected}) {
     
     if(renderingRef.current==true){
       
-      const res = await fetch(`${API_URL}/video/render_info`, { 
-        method: "GET",
-        
+      var out_text=textRef.current;
+      console.log(out_text)
+      const res = await fetch(`${API_URL}/video_render_info`, { 
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ out_text }),
       });
       if (!res.ok) {
         throw new Error(`HTTP error ${res.status}`);
