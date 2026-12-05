@@ -9,7 +9,7 @@ import Help from "./help";
 import Values from "./values";
 
 export default function Home() {
-    const API_URL ="https://mystery-programmer-conferences-bidder.trycloudflare.com"//process.env.NEXT_PUBLIC_API_URL;
+    const API_URL ="https://consoles-instructional-charge-albany.trycloudflare.com"//process.env.NEXT_PUBLIC_API_URL;
 
     
     const [connected,setConnected]=useState("finding connection...");
@@ -60,7 +60,7 @@ export default function Home() {
           
           <Picture connected={connected} />
           <Video connected={connected} />
-          <Values />
+          {/*<Values />*/}
           <Jokes />
           <Help />
         </div>

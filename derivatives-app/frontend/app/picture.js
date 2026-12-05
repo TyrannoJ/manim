@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export default function HandlePicture({connected}) {
-    const API_URL = "https://mystery-programmer-conferences-bidder.trycloudflare.com"//process.env.NEXT_PUBLIC_API_URL;
+    const API_URL = "https://consoles-instructional-charge-albany.trycloudflare.com"//process.env.NEXT_PUBLIC_API_URL;
 
     
     const [text, setText] = useState("");
