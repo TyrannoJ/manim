@@ -21,6 +21,7 @@ export default function HandleVideo({connected}) {
     
     {
     e.preventDefault(); //to prohibit hard reload
+    console.log("a")
     var correct_input=true;
     
       for(let i =0;i<text.length;i++){
@@ -92,7 +93,7 @@ export default function HandleVideo({connected}) {
     if(renderingRef.current==true){
       
       var out_text=textRef.current;
-      console.log(out_text)
+      
       const res = await fetch(`${API_URL}/video_render_info`, { 
         method: "POST",
         headers: {
@@ -128,7 +129,7 @@ export default function HandleVideo({connected}) {
             <h1 className="text-xl md:text-4xl text-cyan-800 font-bold mb-2">Videos</h1>
             <form onSubmit={handleSubmit} className="flex flex-row">
               <input 
-                className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/2 md:w-1/4 hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2"
+                className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/2 md:w-1/4 hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2 read-only:bg-gray-500 read-only:outline-gray-600 read-only:text-gray-700 read-only:outline-1"
                 value={text}
                 readOnly={rendering}
                 onChange={(e) => textChange(e)}
@@ -137,7 +138,7 @@ export default function HandleVideo({connected}) {
               />
             <button 
                 type="submit" 
-                className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800 hover:outline-offset-1 hover:outline-3 hover:font-bold active:text-cyan-600 active:outline-cyan-600"
+                className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800 hover:outline-offset-1 hover:outline-3 hover:font-bold active:text-cyan-600 active:outline-cyan-600 disabled:bg-gray-500 disabled:outline-gray-600 disabled:text-gray-700"
                 disabled={rendering}
                 >
                   Send
