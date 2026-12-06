@@ -166,16 +166,21 @@ export default function HandleVideo({connected}) {
             <h1 className="text-xl md:text-4xl text-cyan-800 font-bold mb-2">Videos</h1>
             <form onSubmit={handleSubmit} className="flex flex-row">
               <input 
-                className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/2 md:w-1/4 hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2 read-only:bg-gray-500 read-only:outline-gray-600 read-only:text-gray-700 read-only:outline-1"
+                className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/2 md:w-1/4
+                 hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2
+                 disabled:outline-gray-600 disabled:text-gray-700 disabled:outline-1"
                 value={text}
-                readOnly={rendering}
+                disabled={rendering}
                 onChange={(e) => textChange(e)}
                 
                 placeholder="ex: 2x2+4x"
               />
             <button 
                 type="submit" 
-                className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800 hover:outline-offset-1 hover:outline-3 hover:font-bold active:text-cyan-600 active:outline-cyan-600 disabled:bg-gray-500 disabled:outline-gray-600 disabled:text-gray-700"
+                className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800
+                  enabled:hover:outline-offset-1 enabled:hover:outline-3 enabled:hover:font-bold
+                  active:text-cyan-600 active:outline-cyan-600
+                  disabled:outline-gray-600 disabled:text-gray-700 "
                 disabled={rendering}
                 >
                   Send

@@ -10,6 +10,7 @@ export default function HandlePicture({connected}) {
     const [result,setResult] =useState("Put in a function (click help in the bottom right if you don't understand how)");
     const [received,setReceived]=useState(false);
     const [imageUrl,setImageUrl]=useState(null);
+    const [rendering,setRendering]=useState(false);
     
     
  
@@ -36,6 +37,7 @@ export default function HandlePicture({connected}) {
       if (connected=="connected"){
           setResult("your request is being handled...")
           setReceived(false);
+          setRendering(true)
           const res = await fetch(`${API_URL}/send-text`, { //send text to backend
             method: "POST",
             headers: {
@@ -48,12 +50,15 @@ export default function HandlePicture({connected}) {
           
           
           const data = await res.json();
+          await getImage(`${API_URL}/picture/${text}`);
           setResult("finished picture");
           setReceived(true);
-          getImage(`${API_URL}/picture/${text}`);
+          setRendering(false);
+          
         }
         else {
           setResult("no connection to the backend, sorry :(")
+          setRendering(false);
         }
      
     }
@@ -129,16 +134,22 @@ export default function HandlePicture({connected}) {
             <h1 className="text-xl md:text-4xl text-cyan-800 font-bold mb-2">Pictures</h1>
             <form onSubmit={handleSubmit} className="flex flex-row">
               <input 
-                className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/2 md:w-1/4 hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2"
+                className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/2 md:w-1/4
+                 hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2
+                 disabled:outline-gray-600 disabled:text-gray-700 disabled:outline-1"
                 value={text}
                 onChange={(e) => textChange(e)}
-                
+                disabled={rendering}
                 placeholder="ex: 2x2+4x"
               />
             <button 
-                type="submit" 
-                className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800 hover:outline-offset-1 hover:outline-3 hover:font-bold active:text-cyan-600 active:outline-cyan-600"
-                >
+                type="submit"
+                disabled={rendering} 
+                className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800
+                enabled:hover:outline-offset-1 enabled:hover:outline-3 enabled:hover:font-bold
+                active:text-cyan-600 active:outline-cyan-600
+                disabled:outline-gray-600 disabled:text-gray-700 "
+                  >
                   Send
             </button>
             </form>
