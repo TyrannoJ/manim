@@ -89,9 +89,9 @@ ffmpeg -version
 - Input style for functions: *coefficient*x*power*+*next-coefficien*x*next-power*...
 - **A few examples:**
 1. 2x3 
-2. x3-4x2
-3. 4.3x4+x
-4. -2.5x6-x2+3
+2. x3+4x2
+3. 4x4+x
+4. 2x6+x2+3
 
 ## How did I build it
 I used *manim* to animate and *sympy* for the zero points, so a big thanks to Grant Sanderson from 3blue1brown. I used perplexity and a little GitHub Copilot for research especially for specific manim functions and to write a few little functionalities with syntaxes I didn't know but never more than 2-3 lines and a lot of help on the package structure. I also used it to understand the errors that were output.
