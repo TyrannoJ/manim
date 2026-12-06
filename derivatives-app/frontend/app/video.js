@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 
 export default function HandleVideo({connected}) {
-    const API_URL = "https://consoles-instructional-charge-albany.trycloudflare.com" //process.env.NEXT_PUBLIC_API_URL;
+    const API_URL = "https://hunger-urging-revoke.ngrok-free.dev" //process.env.NEXT_PUBLIC_API_URL;
     
     
     const [text, setText] = useState("");
@@ -13,6 +13,8 @@ export default function HandleVideo({connected}) {
     const [rendering,setRendering]=useState(false);
     const renderingRef=useRef(false); //from perplexity
     const[render_info,setRender_info]=useState("Waiting for Rendering Information");
+    const [load_value,setLoadValue]=useState("-1");
+    const [videoUrl,setVideoUrl]=useState(null);
 
     
  
@@ -43,7 +45,28 @@ export default function HandleVideo({connected}) {
         setResult("your request is being handled...")
         setRendering(true)
         renderingRef.current=true;
+        setReceived(false);
+    
+        const res = await fetch(`${API_URL}/send-text-video`, { //send text to backend
+          method: "POST",
+          headers: {
+            
+            "ngrok-skip-browser-warning": "1",
+            "Content-Type": "application/json",
+          },
+          
+          body: JSON.stringify({ text }),
+        });
         
+        
+        const data = await res.json();
+        await getVideo(`${API_URL}/video/${text}`);
+        setResult("finished video");
+        setReceived(true);
+        setRender_info("Waiting for Rendering Information");
+        setRendering(false)
+        setLoadValue("-1")
+        renderingRef.current=false;
         
         
       }
@@ -52,24 +75,7 @@ export default function HandleVideo({connected}) {
       }
       
     
-    setReceived(false);
     
-    const res = await fetch(`${API_URL}/send-text-video`, { //send text to backend
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      
-      body: JSON.stringify({ text }),
-    });
-    
-    
-    const data = await res.json();
-    setResult("finished video");
-    setReceived(true);
-    setRender_info("Waiting for Rendering Information");
-    setRendering(false)
-    renderingRef.current=false;
   
   }
     else{
@@ -98,6 +104,7 @@ export default function HandleVideo({connected}) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "1",
         },
         body: JSON.stringify({ out_text }),
       });
@@ -106,7 +113,13 @@ export default function HandleVideo({connected}) {
       }
       const data = await res.json();
       if (data){
-        setRender_info(data.info+" renders done");
+        setRender_info(data.info +" renders done" );
+        if (data.info[1]=="/"){
+          setLoadValue(data.info[0])
+        }
+        else{
+          setLoadValue(data.info.slice(0,2))
+        }
       }
     }
   
@@ -115,6 +128,30 @@ export default function HandleVideo({connected}) {
   return () => clearInterval(interval);
 }, []);
 
+ async function getVideo(videoUrl) { 
+    try {
+      let objectUrl;
+      
+      const response = await fetch(videoUrl,  {
+            headers: {
+              "ngrok-skip-browser-warning": "1",
+            },
+            
+          });
+          
+      if (!response.ok) {
+        throw new Error(`Video request failed: ${response.status}`);
+      }
+
+      const blob = await response.blob();
+      objectUrl = URL.createObjectURL(blob);
+      setVideoUrl(objectUrl);
+      
+    } catch (error) {
+      console.error("Could not load video:", error);
+      
+    }
+  }
  
 
   
@@ -144,9 +181,22 @@ export default function HandleVideo({connected}) {
                   Send
             </button>
             </form>
-            {rendering&&
             
-            <p className="text-xl text-cyan-800 mb-2 mt-2">{render_info}</p>
+            {rendering&&
+            <div>
+              <p className="text-xl text-cyan-800 mb-1 mt-2 mx-auto text-center">{render_info }</p>
+              {load_value !="-1" &&
+              <progress
+              value={load_value}
+              max="13"
+              className="  w-full h-5 
+                [&::-webkit-progress-bar]:bg-gray-950 [&::-webkit-progress-value]:bg-cyan-800
+                [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-bar]:rounded-full
+                [&::-moz-progress-bar]:bg-cyan-800 "
+              >
+                
+              </progress>}
+            </div>
             }
             <p className="text-xl text-cyan-800 mb-2 mt-2">{result}</p>
             
@@ -156,7 +206,7 @@ export default function HandleVideo({connected}) {
             received &&(
                 <video  controls className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto">
                 
-                    <source src={`${API_URL}/video/${text}`} type="video/mp4" /> 
+                    <source src={videoUrl} type="video/mp4" /> 
                     Your browser does not support the video tag.
                     <img src="dings.png"  className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto"/> 
                 </video>

@@ -9,7 +9,7 @@ import Help from "./help";
 import Values from "./values";
 
 export default function Home() {
-    const API_URL ="https://consoles-instructional-charge-albany.trycloudflare.com"//process.env.NEXT_PUBLIC_API_URL;
+    const API_URL ="https://hunger-urging-revoke.ngrok-free.dev"//process.env.NEXT_PUBLIC_API_URL;
 
     
     const [connected,setConnected]=useState("finding connection...");
@@ -25,11 +25,13 @@ export default function Home() {
     try{
     const res = await fetch(`${API_URL}`, { //get connection status
       method: "GET",
-      
+       headers: {
+      "ngrok-skip-browser-warning": "1",
+    },
     });
-    if (!res.ok) {
+    /*if (!res.ok) {
       throw new Error(`HTTP error ${res.status}`);
-    }
+    }*/
     const data = await res.json();
     if (data){
       setConnected("connected");

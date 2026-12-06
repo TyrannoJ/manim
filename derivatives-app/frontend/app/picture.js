@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 
 export default function HandlePicture({connected}) {
-    const API_URL = "https://consoles-instructional-charge-albany.trycloudflare.com"//process.env.NEXT_PUBLIC_API_URL;
+    const API_URL = "https://hunger-urging-revoke.ngrok-free.dev"//process.env.NEXT_PUBLIC_API_URL;
 
     
     const [text, setText] = useState("");
     const [result,setResult] =useState("Put in a function (click help in the bottom right if you don't understand how)");
     const [received,setReceived]=useState(false);
+    const [imageUrl,setImageUrl]=useState(null);
     
     
  
@@ -34,23 +35,27 @@ export default function HandlePicture({connected}) {
     if (correct_input){
       if (connected=="connected"){
           setResult("your request is being handled...")
+          setReceived(false);
+          const res = await fetch(`${API_URL}/send-text`, { //send text to backend
+            method: "POST",
+            headers: {
+              
+              "Content-Type": "application/json",
+              "ngrok-skip-browser-warning": "1",
+            },
+            body: JSON.stringify({ text }),
+          });
+          
+          
+          const data = await res.json();
+          setResult("finished picture");
+          setReceived(true);
+          getImage(`${API_URL}/picture/${text}`);
         }
         else {
           setResult("no connection to the backend, sorry :(")
         }
-      setReceived(false);
-      const res = await fetch(`${API_URL}/send-text`, { //send text to backend
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ text }),
-      });
-      
-      
-      const data = await res.json();
-      setResult("finished picture");
-      setReceived(true);
+     
     }
   else{
     setResult("wrong input");
@@ -88,7 +93,30 @@ export default function HandlePicture({connected}) {
       );
     }
   }
+   async function getImage(imageUrl) { 
+    try {
+      let objectUrl;
+      
+      const response = await fetch(imageUrl,  {
+            headers: {
+              "ngrok-skip-browser-warning": "1",
+            },
+            
+          });
+          
+      if (!response.ok) {
+        throw new Error(`Image request failed: ${response.status}`);
+      }
 
+      const blob = await response.blob();
+      objectUrl = URL.createObjectURL(blob);
+      setImageUrl(objectUrl);
+      
+    } catch (error) {
+      console.error("Could not load image:", error);
+      
+    }
+  }
   
   return (
     
@@ -122,13 +150,13 @@ export default function HandlePicture({connected}) {
               <div>
               <button
               className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800 hover:outline-offset-1 hover:outline-3 hover:font-bold active:text-cyan-600 active:outline-cyan-600 mb-3"
-              onClick={() => copyImage(`${API_URL}/picture/${text}`)}
+              onClick={() => copyImage(imageUrl)}
               
               >
                 copy Image
               </button>
              
-              <img src={`${API_URL}/picture/${text}`} alt="currently no picture" className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto"/> 
+              <img src={imageUrl} alt="currently no picture" className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto"/> 
             </div>
             //<video controls width={640}>
               

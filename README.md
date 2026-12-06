@@ -105,7 +105,7 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 
 ## to Do (for future reference)
 - maybe make interactive
-- for anyone wondering about other python scripts about other topixs, I'm planning to turn this into a broader project with more manim content
+- for anyone wondering about other python scripts about other topics, I'm planning to turn this into a broader project with more manim content
 - fix rendering errors (no text clipping)
 - just let the users get the values
 - show users video is rendering 
@@ -125,6 +125,7 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - more stuff in case of down 
 - clear json file sometime
 - time render processes
+- fix disappearing axes
 
 ## half to do
 - copy button
