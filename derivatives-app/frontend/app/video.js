@@ -29,7 +29,7 @@ export default function HandleVideo({connected}) {
       for(let i =0;i<text.length;i++){
         
           
-        if (!(Number.isFinite(Number(text[i])) || text[i]=="+" || text[i]=="-" || text[i]=="x")){
+        if (!(Number.isFinite(Number(text[i])) || text[i]=="+" || text[i]=="-" || text[i]=="x" || text[i]==".")){
           correct_input=false;
           break;
         }
@@ -163,7 +163,7 @@ export default function HandleVideo({connected}) {
           
           <div className="w-9/10 md:w-2/3 mx-auto">
           
-            <h1 className="text-xl md:text-4xl text-cyan-800 font-bold mb-2">Videos</h1>
+            <h1 className="text-xl md:text-4xl text-cyan-800 font-bold mb-2 mt-2">Videos</h1>
             <form onSubmit={handleSubmit} className="flex flex-row">
               <input 
                 className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/2 md:w-1/4

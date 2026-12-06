@@ -126,6 +126,7 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - clear json file sometime
 - time render processes
 - fix disappearing axes
+- fix point input
 
 ## half to do
 - copy button
