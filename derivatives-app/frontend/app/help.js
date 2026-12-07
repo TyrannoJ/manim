@@ -38,9 +38,9 @@ export default function Home() {
                         <li>coefficient x power+next-coefficient x next-power+...</li>
                         <li className="font-bold">A few examples:</li>
                         <li>1. 2x3</li>
-                        <li>2. x3+4x2</li>
-                        <li>3. 4x4+x</li>
-                        <li>4. 2x6+x2+3</li>
+                        <li>2. -x3+4x2</li>
+                        <li>3. 4.2x4+x</li>
+                        <li>4. -2.5x6-x2+3</li>
                         <li className="font-bold">don't understand an output: </li>
                         <li><a href="https://github.com/TyrannoJ/manim" className="text-purple-800 underline hover:text-purple-700 active:text-purple-600">click to look at README</a></li>
                     </ul>
