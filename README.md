@@ -120,14 +120,13 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - klammern, sinus, usw.
 - tree diagrams
 - locally runnable version
-- fix API in getJoke
-- progress bar
 - more stuff in case of down 
 - clear json file sometime
+- clear video files sometime
 - time render processes
 - fix disappearing axes
-- fix point input
 - put video there in case of server down
+- handle timeout error on two renders
 
 ## half to do
 - copy button

@@ -29,7 +29,7 @@ export default function HandleVideo({connected}) {
       for(let i =0;i<text.length;i++){
         
           
-        if (!(Number.isFinite(Number(text[i])) || text[i]=="+" || text[i]=="-" || text[i]=="x" /*|| text[i]=="."*/)){
+        if (!(Number.isFinite(Number(text[i])) || text[i]=="+" || text[i]=="-" || text[i]=="x" || text[i]==".")){
           correct_input=false;
           break;
         }
@@ -213,10 +213,21 @@ export default function HandleVideo({connected}) {
                 
                     <source src={videoUrl} type="video/mp4" /> 
                     Your browser does not support the video tag.
-                    <img src="dings.png"  className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto"/> 
+                    {/*<img src="dings.png"  className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto"/> */}
                 </video>
             )}
-            
+           {connected == "not connected" &&(
+              <div>
+              <video  controls className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto">
+                
+                  <source src="Derivatives.mp4" type="video/mp4" /> 
+                  Your browser does not support the video tag.
+                 
+              </video>
+             
+            </div>
+            )
+          } 
           </div>
         </div>
       
