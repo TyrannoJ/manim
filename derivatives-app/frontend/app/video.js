@@ -13,8 +13,11 @@ export default function HandleVideo({connected}) {
     const [rendering,setRendering]=useState(false);
     const renderingRef=useRef(false); //from perplexity
     const[render_info,setRender_info]=useState("Waiting for Rendering Information");
+    const renderRef=useRef("")
     const [load_value,setLoadValue]=useState("-1");
     const [videoUrl,setVideoUrl]=useState(null);
+    const [renderTime,setRenderTime]=useState("")
+    const timeRef=useRef(0)
 
     
  
@@ -113,12 +116,24 @@ export default function HandleVideo({connected}) {
       }
       const data = await res.json();
       if (data){
-        setRender_info(data.info +" renders done" );
-        if (data.info[1]=="/"){
-          setLoadValue(data.info[0])
+        if(data.info +" renders done" !=renderRef.current){
+          setRender_info(data.info +" renders done" );
+          renderRef.current=data.info +" renders done";
+          
+          timeRef.current=parseInt(data.time);
+          setRenderTime("estimated time remaining: "+String(timeRef.current)+"s");
+          if (data.info[1]=="/"){
+            setLoadValue(data.info[0]);
+          }
+          else{
+            setLoadValue(data.info.slice(0,2));
+          }
         }
         else{
-          setLoadValue(data.info.slice(0,2))
+          if (timeRef.current>0){
+            timeRef.current--;
+            setRenderTime("estimated time remaining: "+String(timeRef.current)+"s")
+          }
         }
       }
     }
@@ -190,10 +205,11 @@ export default function HandleVideo({connected}) {
             {rendering&&
             <div>
               <p className="text-xl text-cyan-800 mb-1 mt-2 mx-auto text-center">{render_info }</p>
+              <p className="text-xl text-cyan-800 mb-1 mt-2 mx-auto text-center">{renderTime }</p>
               {load_value !="-1" &&
               <progress
               value={load_value}
-              max="13"
+              max="12"
               className="  w-full h-5 
                 [&::-webkit-progress-bar]:bg-gray-950 [&::-webkit-progress-value]:bg-cyan-800
                 [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-bar]:rounded-full
@@ -218,7 +234,7 @@ export default function HandleVideo({connected}) {
             )}
            {connected == "not connected" &&(
               <div>
-              <video  controls className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto">
+              <video  controls className=" aspect-video rounded-2xl outline-3 outline-cyan-800 mx-auto mt-4">
                 
                   <source src="Derivatives.mp4" type="video/mp4" /> 
                   Your browser does not support the video tag.
