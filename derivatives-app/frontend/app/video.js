@@ -17,7 +17,9 @@ export default function HandleVideo({connected}) {
     const [load_value,setLoadValue]=useState("-1");
     const [videoUrl,setVideoUrl]=useState(null);
     const [renderTime,setRenderTime]=useState("")
-    const timeRef=useRef(0)
+    const [startTime,setStartTime]=useState(0);
+    const timeRef=useRef(0);
+    const [renderNumber,setRenderNumber]=useState(0);
 
     
  
@@ -120,8 +122,10 @@ export default function HandleVideo({connected}) {
           setRender_info(data.info +" renders done" );
           renderRef.current=data.info +" renders done";
           
-          timeRef.current=parseInt(data.time);
+          timeRef.current=parseInt(data.time)+2;
           setRenderTime("estimated time remaining: "+String(timeRef.current)+"s");
+          setStartTime(timeRef.current)
+          setRenderNumber(timeRef.current)
           if (data.info[1]=="/"){
             setLoadValue(data.info[0]);
           }
@@ -133,6 +137,7 @@ export default function HandleVideo({connected}) {
           if (timeRef.current>0){
             timeRef.current--;
             setRenderTime("estimated time remaining: "+String(timeRef.current)+"s")
+            setRenderNumber(timeRef.current)
           }
         }
       }
@@ -207,6 +212,18 @@ export default function HandleVideo({connected}) {
               <p className="text-xl text-cyan-800 mb-1 mt-2 mx-auto text-center">{render_info }</p>
               <p className="text-xl text-cyan-800 mb-1 mt-2 mx-auto text-center">{renderTime }</p>
               {load_value !="-1" &&
+              <div>
+              
+              <progress
+              value={startTime-renderNumber}
+              max={startTime}
+              className="  w-full h-3 
+                [&::-webkit-progress-bar]:bg-gray-950 [&::-webkit-progress-value]:bg-cyan-800
+                [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-bar]:rounded-full
+                [&::-moz-progress-bar]:bg-cyan-800 "
+              >
+                
+              </progress>
               <progress
               value={load_value}
               max="12"
@@ -216,7 +233,8 @@ export default function HandleVideo({connected}) {
                 [&::-moz-progress-bar]:bg-cyan-800 "
               >
                 
-              </progress>}
+              </progress>
+              </div>}
             </div>
             }
             <p className="text-xl text-cyan-800 mb-2 mt-2">{result}</p>

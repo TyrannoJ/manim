@@ -122,15 +122,15 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - locally runnable version- more stuff in case of down 
 - clear json file sometime
 - clear video files sometime
-- time render processes
 - fix disappearing axes
-- put video there in case of server down
 - handle timeout error on two renders
 - track whole time
 - add highest to average time
 - include typst and other code in time calculations
-- just +2 on every time
-- progress bar time
+
+- stop render button
+
+
 
 ## half to do
 - copy button
