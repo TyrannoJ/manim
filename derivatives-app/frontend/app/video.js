@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 
 export default function HandleVideo({connected}) {
-    const API_URL = "https://hunger-urging-revoke.ngrok-free.dev" //process.env.NEXT_PUBLIC_API_URL;
+    const API_URL = "https://history-programmes-ear-tool.trycloudflare.com"//"https://hunger-urging-revoke.ngrok-free.dev" //process.env.NEXT_PUBLIC_API_URL;
     
     
     const [text, setText] = useState("");
@@ -58,6 +58,7 @@ export default function HandleVideo({connected}) {
             
             "ngrok-skip-browser-warning": "1",
             "Content-Type": "application/json",
+            "bypass-tunnel-reminder": "1",
           },
           
           body: JSON.stringify({ text }),
@@ -110,6 +111,7 @@ export default function HandleVideo({connected}) {
         headers: {
           "Content-Type": "application/json",
           "ngrok-skip-browser-warning": "1",
+          "bypass-tunnel-reminder": "1",
         },
         body: JSON.stringify({ out_text }),
       });
@@ -155,6 +157,7 @@ export default function HandleVideo({connected}) {
       const response = await fetch(videoUrl,  {
             headers: {
               "ngrok-skip-browser-warning": "1",
+              "bypass-tunnel-reminder": "1",
             },
             
           });

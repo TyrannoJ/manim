@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export default function HandlePicture({connected}) {
-    const API_URL = "https://hunger-urging-revoke.ngrok-free.dev"//process.env.NEXT_PUBLIC_API_URL;
+    const API_URL = "https://history-programmes-ear-tool.trycloudflare.com"//"https://hunger-urging-revoke.ngrok-free.dev"//process.env.NEXT_PUBLIC_API_URL;
 
     
     const [text, setText] = useState("");
@@ -44,6 +44,7 @@ export default function HandlePicture({connected}) {
               
               "Content-Type": "application/json",
               "ngrok-skip-browser-warning": "1",
+              "bypass-tunnel-reminder": "1",
             },
             body: JSON.stringify({ text }),
           });
@@ -105,6 +106,7 @@ export default function HandlePicture({connected}) {
       const response = await fetch(imageUrl,  {
             headers: {
               "ngrok-skip-browser-warning": "1",
+              "bypass-tunnel-reminder": "1",
             },
             
           });

@@ -125,9 +125,7 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - fix disappearing axes
 - handle timeout error on two renders
 - track whole time
-- add highest to average time
 - include typst and other code in time calculations
-
 - stop render button
 
 
