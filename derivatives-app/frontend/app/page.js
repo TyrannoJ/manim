@@ -9,7 +9,7 @@ import Help from "./help";
 import Values from "./values";
 
 export default function Home() {
-    const API_URL ="https://history-programmes-ear-tool.trycloudflare.com"//hunger-urging-revoke.ngrok-free.dev"//process.env.NEXT_PUBLIC_API_URL;
+    const API_URL ="https://derivatives.download"//hunger-urging-revoke.ngrok-free.dev"//process.env.NEXT_PUBLIC_API_URL;
 
     
     const [connected,setConnected]=useState("finding connection...");
