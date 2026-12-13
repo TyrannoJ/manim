@@ -127,6 +127,8 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - track whole time
 - include typst and other code in time calculations
 - stop render button
+- user interval input
+- better input error detection 2.2.x2
 
 
 

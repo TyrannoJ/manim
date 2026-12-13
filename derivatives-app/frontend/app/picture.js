@@ -20,6 +20,7 @@ export default function HandlePicture({connected}) {
         e.preventDefault();
       
     var correct_input=true;
+    let last_char="";
     for(let i =0;i<text.length;i++){
       
         
@@ -27,7 +28,8 @@ export default function HandlePicture({connected}) {
         correct_input=false;
         break;
       }
-        
+      
+      last_char=text[i]
       
     }
     if (text.length==0){
