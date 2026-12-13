@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 
 export default function HandleVideo({connected}) {
-    const API_URL = "https://derivatives.download"//"https://hunger-urging-revoke.ngrok-free.dev" //process.env.NEXT_PUBLIC_API_URL;
+    const API_URL = process.env.NEXT_PUBLIC_API_URL;
     
     
     const [text, setText] = useState("");
@@ -193,7 +193,7 @@ export default function HandleVideo({connected}) {
                  hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2
                  disabled:outline-gray-600 disabled:text-gray-700 disabled:outline-1"
                 value={text}
-                disabled={rendering}
+                disabled={rendering} 
                 onChange={(e) => textChange(e)}
                 
                 placeholder="ex: 2x2+4x"
