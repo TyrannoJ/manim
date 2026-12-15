@@ -20,6 +20,9 @@ export default function HandleVideo({connected}) {
     const [startTime,setStartTime]=useState(0);
     const timeRef=useRef(0);
     const [renderNumber,setRenderNumber]=useState(0);
+    const [min,setMin]=useState("");
+    const [max,setMax]=useState("");
+    const [userInterval,setUserInterval]=useState(false);
 
     
  
@@ -46,12 +49,35 @@ export default function HandleVideo({connected}) {
       }
     if (correct_input){
     if (connected=="connected"){
+      if (userInterval){
+          console.log(min);
+          console.log(max);
+          if(Number.isFinite(Number(max)) && Number.isFinite(Number(min))){
+            if(!(Number(max)>Number(min))){
+              setResult("wrong Interval");
+              return;
+            }
+
+          }
+          else{
+            setResult("wrong Interval");
+            return;
+            
+          }
+        }
         textRef.current=text
         setResult("your request is being handled...")
         setRendering(true)
         renderingRef.current=true;
         setReceived(false);
-    
+        let body;
+          if(userInterval){
+            body=JSON.stringify({ text:text,min:min,max:max})
+          }
+          else{
+            body=JSON.stringify({ text:text,min:"-1",max:"-1"})
+          }
+          
         const res = await fetch(`${API_URL}/send-text-video`, { //send text to backend
           method: "POST",
           headers: {
@@ -61,7 +87,7 @@ export default function HandleVideo({connected}) {
             "bypass-tunnel-reminder": "1",
           },
           
-          body: JSON.stringify({ text }),
+          body: body,
         });
         
         
@@ -73,6 +99,7 @@ export default function HandleVideo({connected}) {
         setRendering(false)
         setLoadValue("-1")
         renderingRef.current=false;
+        setUserInterval(false);
         
         
       }
@@ -175,7 +202,14 @@ export default function HandleVideo({connected}) {
       
     }
   }
- 
+ async function maxText(e) {
+    setMax(e.target.value);
+    
+  }
+  async function minText(e) {
+    setMin(e.target.value);
+    
+  }
 
   
   return (
@@ -209,6 +243,39 @@ export default function HandleVideo({connected}) {
                   Send
             </button>
             </form>
+            <div className="flex flex-row mt-4 items-center ">
+            <p className="text-xl text-cyan-800 mr-1">set Interval</p>
+                <input type="checkbox" 
+                className="h-5 w-5 appearance-none mr-3 bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800
+              enabled:hover:outline-offset-1 enabled:hover:outline-3 enabled:hover:font-bold
+              checked:bg-cyan-600 
+              disabled:outline-gray-600 disabled:text-gray-700 "
+              onChange={(event) => setUserInterval(event.target.checked)}
+              checked={userInterval}
+                >
+
+                </input>
+                <input 
+                className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/3 md:w-1/4
+                hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2
+                disabled:outline-gray-600 disabled:text-gray-700 disabled:outline-1"
+                /*value={min}*/
+                onChange={(e) => minText(e)}
+                disabled={!userInterval}
+                placeholder="minmum"
+                value={min}
+              />
+                <input 
+                className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/3 md:w-1/4
+                hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2
+                disabled:outline-gray-600 disabled:text-gray-700 disabled:outline-1"
+                /*value={max}*/
+                onChange={(e) => maxText(e)}
+                disabled={!userInterval}
+                placeholder="maximum"
+                value={max}
+              />
+            </div>
             
             {rendering&&
             <div>

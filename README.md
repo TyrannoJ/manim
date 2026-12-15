@@ -129,6 +129,8 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - stop render button
 - user interval input
 - better input error detection 2.2.x2
+- input component
+- brüche
 
 
 

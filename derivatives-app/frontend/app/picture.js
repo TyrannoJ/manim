@@ -11,6 +11,9 @@ export default function HandlePicture({connected}) {
     const [received,setReceived]=useState(false);
     const [imageUrl,setImageUrl]=useState(null);
     const [rendering,setRendering]=useState(false);
+    const [min,setMin]=useState("");
+    const [max,setMax]=useState("");
+    const [userInterval,setUserInterval]=useState(false);
     
     
  
@@ -37,9 +40,33 @@ export default function HandlePicture({connected}) {
     }
     if (correct_input){
       if (connected=="connected"){
+        if (userInterval){
+          console.log(min);
+          console.log(max);
+          if(Number.isFinite(Number(max)) && Number.isFinite(Number(min))){
+            if(!(Number(max)>Number(min))){
+              setResult("wrong Interval");
+              return;
+            }
+
+          }
+          else{
+            setResult("wrong Interval");
+            return;
+            
+          }
+        }
           setResult("your request is being handled...")
           setReceived(false);
-          setRendering(true)
+          setRendering(true);
+          let body;
+          if(userInterval){
+            body=JSON.stringify({ text:text,min:min,max:max})
+          }
+          else{
+            body=JSON.stringify({ text:text,min:"-1",max:"-1"})
+          }
+          
           const res = await fetch(`${API_URL}/send-text`, { //send text to backend
             method: "POST",
             headers: {
@@ -48,7 +75,7 @@ export default function HandlePicture({connected}) {
               "ngrok-skip-browser-warning": "1",
               "bypass-tunnel-reminder": "1",
             },
-            body: JSON.stringify({ text }),
+            body: body,
           });
           
           
@@ -57,6 +84,7 @@ export default function HandlePicture({connected}) {
           setResult("finished picture");
           setReceived(true);
           setRendering(false);
+          setUserInterval(false);
           
         }
         else {
@@ -128,7 +156,14 @@ export default function HandlePicture({connected}) {
       
     }
   }
-  
+  async function maxText(e) {
+    setMax(e.target.value);
+    
+  }
+  async function minText(e) {
+    setMin(e.target.value);
+    
+  }
   return (
     
       
@@ -148,10 +183,11 @@ export default function HandlePicture({connected}) {
                 disabled={rendering}
                 placeholder="ex: 2x2+4x"
               />
+              
             <button 
                 type="submit"
                 disabled={rendering} 
-                className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800
+                className="bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800 
                 enabled:hover:outline-offset-1 enabled:hover:outline-3 enabled:hover:font-bold
                 active:text-cyan-600 active:outline-cyan-600
                 disabled:outline-gray-600 disabled:text-gray-700 "
@@ -159,6 +195,39 @@ export default function HandlePicture({connected}) {
                   Send
             </button>
             </form>
+            <div className="flex flex-row mt-4 items-center ">
+              <p className="text-xl text-cyan-800 mr-1">set Interval</p>
+                 <input type="checkbox" 
+                 className="h-5 w-5 appearance-none mr-3 bg-gray-950 text-cyan-800 text-xl rounded-md px-2 outline-2 outline-cyan-800
+                enabled:hover:outline-offset-1 enabled:hover:outline-3 enabled:hover:font-bold
+                checked:bg-cyan-600 
+                disabled:outline-gray-600 disabled:text-gray-700 "
+                onChange={(event) => setUserInterval(event.target.checked)}
+                checked={userInterval}
+                 >
+
+                 </input>
+                 <input 
+                  className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/3 md:w-1/4
+                  hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2
+                  disabled:outline-gray-600 disabled:text-gray-700 disabled:outline-1"
+                  /*value={min}*/
+                  onChange={(e) => minText(e)}
+                  disabled={!userInterval}
+                  placeholder="minmum"
+                  value={min}
+                />
+                  <input 
+                  className=" bg-gray-950 text-cyan-800  placeholder-cyan-950 text-xl mr-3 outline-1 outline-cyan-800 w-1/3 md:w-1/4
+                  hover:outline-2 focus:outline-cyan-700 focus:text-cyan-700 focus:outline-2
+                  disabled:outline-gray-600 disabled:text-gray-700 disabled:outline-1"
+                  /*value={max}*/
+                  onChange={(e) => maxText(e)}
+                  disabled={!userInterval}
+                  placeholder="maximum"
+                  value={max}
+                />
+              </div>
             
             <p className="text-xl text-cyan-800 mb-2 mt-2">{result}</p>
             
