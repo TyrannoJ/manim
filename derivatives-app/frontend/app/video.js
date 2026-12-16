@@ -151,7 +151,7 @@ export default function HandleVideo({connected}) {
           setRender_info(data.info +" renders done" );
           renderRef.current=data.info +" renders done";
           
-          timeRef.current=parseInt(data.time)+2;
+          timeRef.current=parseInt(data.time);//+2;
           setRenderTime("estimated time remaining: "+String(timeRef.current)+"s");
           setStartTime(timeRef.current)
           setRenderNumber(timeRef.current)
