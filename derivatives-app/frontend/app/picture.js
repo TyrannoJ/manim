@@ -35,7 +35,35 @@ export default function HandlePicture({connected}) {
       last_char=text[i]
       
     }
-    if (text.length==0){
+    //order: -/num  
+    
+    let shortText=text.replace(" ","");
+   /* shortText.split("+")
+    let lastposition=0
+    for(let i =0;i<shortText.length;i++){
+      switch (lastposition){
+        case 0:
+            if (shortText[i]=="-" || shortText[i]=="+" ){
+              lastposition=1;
+            }
+            else if(Number.isFinite(Number(shortText[i])))
+            {
+              lastposition=2
+            }
+            else{
+              correct_input=false
+            }
+            break;
+        case 1:
+           if(Number.isFinite(Number(shortText[i])))
+            {
+              lastposition=2
+            }
+        
+        
+      }
+    }*/
+    if (shortText.length==0){
       correct_input=false;
     }
     if (correct_input){
@@ -80,11 +108,19 @@ export default function HandlePicture({connected}) {
           
           
           const data = await res.json();
-          await getImage(`${API_URL}/picture/${text}`);
-          setResult("finished picture");
-          setReceived(true);
+          if(data.accepted==true){
+            await getImage(`${API_URL}/picture/${text}`);
+            setResult("finished picture");
+            setUserInterval(false);
+            setReceived(true);
+          }
+          else{
+            setResult("wrong input in server")
+          }
+          
+          
           setRendering(false);
-          setUserInterval(false);
+          
           
         }
         else {

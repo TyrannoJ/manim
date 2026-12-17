@@ -44,9 +44,10 @@ export default function HandleVideo({connected}) {
           
         
       }
-      if (text.length==0){
-        correct_input=false;
-      }
+      let shortText=text.replace(" ","");
+        if (shortText.length==0){
+          correct_input=false;
+        }
     if (correct_input){
     if (connected=="connected"){
       if (userInterval){
@@ -92,14 +93,25 @@ export default function HandleVideo({connected}) {
         
         
         const data = await res.json();
-        await getVideo(`${API_URL}/video/${text}`);
-        setResult("finished video");
-        setReceived(true);
-        setRender_info("Waiting for Rendering Information");
+        if(data.accepted==true){
+            await getVideo(`${API_URL}/video/${text}`);
+            setResult("finished video");
+            setUserInterval(false);
+            setReceived(true);
+          }
+          else{
+            setResult("wrong input in server")
+          }
+          
+          
+          
+        
+        
         setRendering(false)
+        setRender_info("Waiting for Rendering Information");
         setLoadValue("-1")
         renderingRef.current=false;
-        setUserInterval(false);
+        
         
         
       }
