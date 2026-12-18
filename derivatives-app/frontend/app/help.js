@@ -48,6 +48,7 @@ export default function Home() {
                         <li className="font-bold">don't understand an output: </li>
                         <li><a href="https://github.com/TyrannoJ/manim" className="text-purple-800 underline hover:text-purple-700 active:text-purple-600">click to look at README</a></li>
                         <li className="font-bold text-red-600">Note: The Interval Input is experimental and can cause errors!!!</li>
+                         <li className="font-bold text-red-600">Note: Inputting fractions is being tested right now and can cause errors!!!</li>
                     </ul>
                 </div>
             )

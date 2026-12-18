@@ -130,7 +130,9 @@ The backend code on the laptop lies in another [repository](https://github.com/T
 - user interval input
 - better input error detection 2.2.x2
 - input component
-- fractions
+- fractions:
+- real handling as fractions
+- make get requests work
 
 
 

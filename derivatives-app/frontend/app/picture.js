@@ -27,7 +27,7 @@ export default function HandlePicture({connected}) {
     for(let i =0;i<text.length;i++){
       
         
-      if (!(Number.isFinite(Number(text[i])) || text[i]=="+" || text[i]=="-" || text[i]=="x" || text[i]==".")){
+      if (!(Number.isFinite(Number(text[i])) || text[i]=="+" || text[i]=="-" || text[i]=="x" || text[i]=="." || text[i]=="/")){
         correct_input=false;
         break;
       }
